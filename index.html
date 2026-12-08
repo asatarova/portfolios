@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анна Сатарова — менеджер проектов</title>
+  <style>
+    @font-face { font-family: Bounded; src: url("assets/01.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: Involve; src: url("assets/02.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+
+    body { --portfolio-column: 1000px; --portfolio-side: 20px; --section-title-size: clamp(43px, 6vw, 72px); --hero-gutter: min(5.703125vw, 73px); margin: 0; background: #f2f2f2; }
+    .as-hero, .as-hero * { box-sizing: border-box; }
+    .as-hero { background: #f2f2f2; color: #050505; font-family: Involve, Arial, sans-serif; font-weight: 400; }
+    .as-hero a { color: #050505; }
+    .as-hero a:focus-visible { outline: 2px solid #050505; outline-offset: 5px; }
+    .as-board { position: relative; max-width: 1280px; height: min(65vw, 832px); margin: 0 auto; }
+    .as-phone, .as-email, .as-year { position: absolute; top: 4.55%; font-size: clamp(14px, 1.5625vw, 20px); line-height: 1.3; }
+    .as-phone { left: var(--hero-gutter); text-decoration: none; }
+    .as-email { left: 23.046875%; text-underline-offset: 0.12em; }
+    .as-year { right: var(--hero-gutter); }
+    .as-photo { display: block; position: absolute; left: var(--hero-gutter); top: 11.298%; width: 41.875%; height: auto; aspect-ratio: 536 / 738; object-fit: cover; object-position: center 50%; }
+    .as-name { position: absolute; left: 49.84375%; top: 20.4%; margin: 0; font-size: clamp(21px, 2.34375vw, 30px); line-height: 1.25; }
+    .as-title { position: absolute; left: 49.453125%; top: 31.95%; margin: 0; font-family: Bounded, Arial, sans-serif; font-size: clamp(31px, 5.625vw, 72px); font-weight: 500; line-height: 1.04; letter-spacing: -0.035em; }
+    .as-summary { position: absolute; left: 49.609375%; top: 49.17%; margin: 0; font-size: clamp(14px, 1.5625vw, 20px); line-height: 1.35; }
+    .as-cv, .as-projects-link { position: absolute; left: 49.84375%; font-family: Bounded, Arial, sans-serif; font-weight: 500; font-size: clamp(19px, 2.34375vw, 30px); line-height: 1.05; text-decoration: none; letter-spacing: -0.022em; }
+    .as-cv { top: 74.1%; }
+    .as-projects-link { top: 78.54%; }
+    .as-cv:hover, .as-projects-link:hover, .as-phone:hover { text-decoration: underline; text-underline-offset: 0.14em; }
+
+    @media (max-width: 767px) {
+      .as-board { display: flex; flex-direction: column; height: auto; max-width: 520px; padding: 18px 20px 30px; }
+      .as-phone, .as-email, .as-year, .as-photo, .as-name, .as-title, .as-summary, .as-cv, .as-projects-link { position: static; }
+      .as-phone, .as-email, .as-year { font-size: 15px; }
+      .as-phone, .as-email { align-self: flex-start; }
+      .as-email { margin-top: 4px; }
+      .as-year { position: absolute; right: 20px; top: 18px; }
+      .as-photo { margin-top: 20px; width: 100%; height: auto; aspect-ratio: 1 / 1.06; object-fit: cover; object-position: center 30%; }
+      .as-name { margin-top: 23px; font-size: 25px; }
+      .as-title { margin-top: 17px; font-size: clamp(28px, calc(10vw - 3px), 49px); }
+      .as-summary { margin-top: 9px; font-size: 16px; }
+      .as-cv, .as-projects-link { align-self: flex-start; font-size: 21px; line-height: 1.15; padding: 7px 0; }
+      .as-cv { margin-top: 17px; }
+    }
+
+    .as-skills { background: #f2f2f2; color: #050505; padding: 42px 0 36px; }
+    .as-skills__inner { box-sizing: border-box; max-width: var(--portfolio-column); margin: 0 auto; padding-inline: var(--portfolio-side); }
+    .as-skills__title {
+      margin: 0 0 25px;
+      font: 500 var(--section-title-size)/1.055 Bounded, Arial, sans-serif;
+      letter-spacing: -0.035em;
+    }
+    .as-skills__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 9px;
+      max-width: 945px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .as-skills__tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      max-width: 100%;
+      min-height: 47px;
+      padding: 8px 20px;
+      border-radius: 10px;
+      background: #d9d9d9;
+      font: 400 20px/1.2 Involve, Arial, sans-serif;
+      text-align: center;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .as-skills__group { margin-top: 28px; }
+    .as-skills__subtitle {
+      margin: 0 0 12px;
+      font: 500 20px/1.2 Bounded, Arial, sans-serif;
+      letter-spacing: -0.035em;
+    }
+    @media (hover: hover) {
+      .as-skills__tag:hover { background-color: var(--accent); color: #fff; }
+    }
+    @media (max-width: 767px) {
+      .as-skills { padding-top: 28px; padding-bottom: 28px; }
+      .as-skills__title { margin-bottom: 25px; }
+      .as-skills__list { gap: 8px; }
+      .as-skills__tag { min-height: 38px; padding: 7px 12px; font-size: 16px; }
+      .as-skills__subtitle { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .as-skills__tag { transition: none; }
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #f2f2f2;
+      --bg: var(--paper);
+      --ink: #080808;
+      --line: #aaa;
+      --accent: #FF8049;
+      --body: Involve, Arial, sans-serif;
+      --display: Bounded, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .experience, .contacts, .projects, dialog { color: var(--ink); }
+    .projects, dialog { font: 20px/1.35 var(--body); }
+
+
+.experience { width: min(100%, var(--portfolio-column)); margin-inline: auto; padding: 76px var(--portfolio-side) 28px; font: 400 20px/1.35 Involve, Arial, sans-serif; }
+    .experience__section + .experience__section { margin-top: 72px; }
+    .experience__title { margin: 0 0 28px; font: 500 var(--section-title-size)/1.06 Bounded, Arial, sans-serif; letter-spacing: -.035em; hyphens: auto; overflow-wrap: anywhere; }
+    .experience__list { --experience-indent: 22px; display: grid; gap: 32px; list-style: none; margin: 0; padding: 0 0 0 var(--experience-indent); }
+    .experience__list--career .experience__meta { margin-inline-start: calc(var(--section-title-size) * .055 - var(--experience-indent)); }
+    .experience__list--education { gap: 22px; }
+    .experience__entry { display: grid; grid-template-columns: minmax(0, 221px) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+    .experience__meta { display: grid; justify-items: start; line-height: 1.28; }
+    .experience__meta a { color: inherit; text-decoration: underline; text-decoration-color: #9c9c9c; text-underline-offset: .15em; }
+    .experience__meta a:hover { text-decoration-color: currentColor; }
+    .experience__meta a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .experience__role { margin: 0 0 6px; font: 500 21px/1.2 Bounded, Arial, sans-serif; letter-spacing: -.035em; }
+    .experience__list--education .experience__role { margin-bottom: 0; }
+    .experience__text { margin: 0; }
+    @media (max-width: 900px) {
+      .experience__entry { grid-template-columns: minmax(0, 175px) minmax(0, 1fr); gap: 20px; }
+    }
+    @media (max-width: 620px) {
+      .experience { padding: 36px 20px 42px; font-size: 16px; }
+      .experience__title { margin-bottom: 28px; }
+      .experience__section + .experience__section { margin-top: 46px; }
+      .experience__list { --experience-indent: 15px; gap: 25px; }
+      .experience__list--career { padding-inline-start: calc(var(--section-title-size) * .055); }
+      .experience__list--career .experience__meta { margin-inline-start: 0; }
+      .experience__entry { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+      .experience__meta { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 2px; font-size: 14px; }
+      .experience__role { font-size: 17px; }
+      .experience__list--education { padding-left: 0; gap: 20px; }
+      .experience__desktop-break { display: none; }
+    }
+
+.projects button,dialog button{font:inherit;color:inherit}
+.projects button:focus-visible,dialog button:focus-visible,dialog a:focus-visible{outline:2px solid #fc3612;outline-offset:5px}
+.projects{max-width:var(--portfolio-column);margin:auto;padding:30px var(--portfolio-side) 26px}
+.projects h2{margin:0 0 30px;font:500 var(--section-title-size)/1.06 var(--display);letter-spacing:-.035em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:32px 12px;max-width:918px}
+[hidden]{display:none!important}
+.card{display:block;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.cover{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;aspect-ratio:4/3;width:100%;background:var(--paper);color:var(--color)}
+.cover::before,.cover::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.cover b{padding:10%;font:500 clamp(25px,4.1vw,54px)/.99 var(--display);letter-spacing:-.07em;text-align:center;white-space:pre-line}
+.cover.book{background:#e8c994 url("assets/03.jpg") center 84%/cover no-repeat}
+.case-visuals .cover.book{aspect-ratio:4/3;min-height:0}
+.card-title,.other-projects h4{font:500 19px/1.18 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere}
+.card-title{display:block;margin:11px 0 4px}
+.card-copy,.other-projects article{font:400 16px/1.26 var(--body)}
+.card-copy{display:block;max-width:34ch}
+.card-copy--wide{max-width:none}
+.card-copy__break{display:none}
+@media (min-width:740px){.card-copy__break{display:inline}}
+dialog{box-sizing:border-box;border:0;padding:0;background:var(--bg);color:var(--ink);width:min(920px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - 48px);overscroll-behavior:contain}
+dialog::backdrop{background:#0009}
+body:has(dialog[open]){overflow:hidden}
+.case-bar{position:sticky;z-index:2;top:0;display:flex;justify-content:flex-end;padding:12px 22px 4px;background:var(--bg)}
+.close{cursor:pointer;background:none;border:0;width:44px;height:44px;font:32px/1 var(--body)}
+.case{padding:0 42px 44px}
+.case h2{margin:0 0 10px;font:500 clamp(27px,4.1vw,50px)/1.07 var(--display);letter-spacing:-.04em;overflow-wrap:anywhere}
+.case-lead{margin:0 0 20px}
+.case-visuals{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:10px;margin:0 0 26px}
+.case-visuals .cover{aspect-ratio:auto;min-height:180px}
+.case-visuals .cover b{font-size:clamp(23px,4.2vw,55px)}
+.case-number{display:grid;align-content:center;justify-items:center;min-height:180px;padding:15px;text-align:center;background:#e4e4e4;font-size:15px}
+.case-number strong{font:500 clamp(25px,4.1vw,47px)/1.04 var(--display);letter-spacing:-.05em}
+.case-detail{font-size:18px}
+.case-lead,.case-detail{text-align:left}
+.case-detail h3{margin:21px 0 5px;font:500 17px/1.25 var(--display);letter-spacing:-.025em}
+.case-detail p{margin:0 0 12px}
+.other-projects{margin-top:42px}
+.other-projects h3{margin:0 0 16px;font:500 calc(var(--section-title-size) * .82)/1.15 var(--display);letter-spacing:-.04em}
+.other-projects article+article{margin-top:26px}
+.other-projects h4{margin:0 0 4px}
+.other-projects__title{padding:0;border:0;background:transparent;text-align:left;cursor:pointer;letter-spacing:inherit}
+.other-projects p{margin:0 0 2px}
+.other-projects a{color:inherit;text-underline-offset:4px}
+.case-link{display:inline-block;margin-top:8px;color:inherit;text-underline-offset:4px}
+@media(max-width:540px){
+ .projects{padding-top:24px;padding-bottom:24px}.projects h2{margin-bottom:26px}
+ .grid{row-gap:26px}.card-title,.other-projects h4{font-size:18px}.cover b{font-size:42px}
+ dialog{width:100%;height:100dvh;max-height:none;max-width:none;margin:0}
+ .case{padding:0 20px 30px}.case-bar{padding:8px 12px 3px}
+ .case-visuals .cover,.case-number{min-height:126px}.case-number{padding:8px;font-size:13px}.case-detail{font-size:16px}
+}
+
+.contacts { max-width: var(--portfolio-column); margin: auto; padding: 42px var(--portfolio-side) 88px; font: 400 18px/1.35 Involve, Arial, sans-serif; }
+    .contacts__inner { border-top: 1px solid var(--ink); padding-top: 32px; }
+    .contacts__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+    .contacts__title { margin: 0; font: 500 var(--section-title-size)/1.06 Bounded, Arial, sans-serif; letter-spacing: -.035em; }
+    .contacts__profile { display: grid; grid-template-columns: 152px minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 20px; }
+    .contacts__intro { max-width: 28ch; margin: 0; }
+    .contacts__portrait { display: block; width: 100%; height: auto; }
+    .contacts__links { display: grid; gap: 0; min-width: 0; list-style: none; margin: 0; padding: 0; }
+    .contacts__link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "label arrow" "value arrow";
+      align-items: center;
+      gap: 4px 18px;
+      min-height: 80px;
+      padding: 14px 4px 14px 0;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .contacts__label { grid-area: label; font-size: 14px; align-self: end; }
+    .contacts__value { grid-area: value; font-size: clamp(18px,2.1vw,25px); line-height: 1.2; overflow-wrap: anywhere; align-self: start; }
+     .contacts__arrow { position: relative; grid-area: arrow; width: 18px; height: 18px; }
+    .contacts__arrow::before { content: ""; position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .contacts__arrow::after { content: ""; position: absolute; left: 1px; bottom: 1px; width: 21px; height: 1.5px; background: currentColor; transform: rotate(-45deg); transform-origin: left center; }
+    .contacts__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    @media (hover: hover) {
+      .contacts__link:hover .contacts__value { text-decoration: underline; text-underline-offset: 4px; }
+    }
+    @media (max-width: 930px) {
+      .contacts__grid { column-gap: 28px; }
+      body { --section-title-size: clamp(40px, 6.3vw, 65px); }
+    }
+    @media (max-width: 700px) {
+      .contacts { padding-top: 40px; padding-bottom: 58px; }
+      .contacts__inner { padding-top: 24px; }
+      .contacts__grid { grid-template-columns: 1fr; gap: 24px; }
+      .contacts__profile { grid-template-columns: 92px minmax(0, 1fr); gap: 15px; margin-top: 15px; }
+      .contacts__intro { font-size: 16px; }
+      .contacts__value { font-size: 20px; }
+      .contacts__link { min-height: 70px; }
+    }
+    @media (hover: hover) {
+      .as-hero a:hover,
+      .experience__meta a:hover,
+      .projects button:hover,
+      .other-projects a:hover,
+      .contacts__link:hover,
+      dialog a:hover,
+      dialog button:hover { color: var(--accent); }
+      .card:hover .card-copy { color: var(--ink); }
+    }
+.cover--photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.cover--flower{--paper:#fbd4e4}
+.cover--flower img{object-fit:contain}
+
+.cover--trip img{object-position:center 42%}
+.cover--art img{object-position:center 65%}
+.case-gallery{display:grid;gap:12px;margin:26px 0 0}
+.case-gallery img{display:block;width:100%;height:auto}
+.art-gallery{margin-top:24px}
+.art-gallery__track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.art-gallery__track::-webkit-scrollbar{display:none}
+.art-gallery__page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,12px);scroll-snap-align:start}
+.art-gallery__page img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.art-gallery__controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.art-gallery__controls button{width:44px;height:44px;padding:0;border:1px solid currentColor;background:transparent;cursor:pointer;font-size:21px}
+.art-gallery__controls button[aria-disabled="true"]{opacity:.42;cursor:default}
+.art-gallery__status{font-size:14px;font-variant-numeric:tabular-nums}
+.case-gallery--goose{grid-template-columns:repeat(3,minmax(0,1fr))}
+.case-gallery--goose img{aspect-ratio:1;object-fit:cover}
+@media (max-width:540px){
+  .case-gallery--goose{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+      .cursor-trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+    @media print, (prefers-reduced-motion: reduce), (any-hover: none) {
+      .cursor-trail{display:none}
+    }
+  </style>
+</head>
+<body>
+  <canvas class="cursor-trail" aria-hidden="true"></canvas>
+  <main>
+    <section class="as-hero" aria-labelledby="as-title">
+      <div class="as-board">
+        <a class="as-phone" href="tel:+79851421505">+7 (985) 142-15-05</a>
+        <a class="as-email" href="mailto:annesatarova@gmail.com">annesatarova@gmail.com</a>
+        <span class="as-year">2026</span>
+        <img class="as-photo" src="assets/04.jpg" width="1365" height="2048" alt="Анна Сатарова">
+        <p class="as-name">Анна Сатарова</p>
+        <h1 class="as-title" id="as-title">МЕНЕДЖЕР<br>ПРОЕКТОВ</h1>
+        <p class="as-summary">внутренние коммуникации,<br>креативные оффлайн- и digital-проекты</p>
+        <a class="as-cv" href="https://hh.ru/resume/c8c327e6ff117d2f3c0039ed1f646367684648">резюме</a>
+        <a class="as-projects-link" href="#projects">смотреть проекты</a>
+      </div>
+    </section>
+    <div class="experience">
+    <section class="experience__section" id="career" aria-labelledby="career-title">
+      <h2 class="experience__title" id="career-title">карьера</h2>
+      <ol class="experience__list experience__list--career" role="list">
+        <li class="experience__entry">
+          <div class="experience__meta">
+            <span>03/2024 — now</span>
+            <a href="https://media108.ru/">Media 108</a>
+          </div>
+          <div>
+            <h3 class="experience__role">Ведущий менеджер по внутренним <br class="experience__desktop-break">коммуникациям / Project Manager</h3>
+            <p class="experience__text">Веду внутренние коммуникации и проекты для сотрудников: HR-активации в Telegram и офлайн, мероприятия, сообщества, разработка и заказ мерча, реализация цифровых спецпроектов.</p>
+          </div>
+        </li>
+        <li class="experience__entry">
+          <div class="experience__meta">
+            <span>03/2023 — 03/2024</span>
+            <a href="https://media108.ru/">Media 108</a>
+          </div>
+          <div>
+            <h3 class="experience__role">Ассистент HR-отдела / Младший рекрутер</h3>
+            <p class="experience__text">Занималась подбором кандидатов и адаптацией сотрудников, помогала и организовывала внутренние мероприятия для коллег.</p>
+          </div>
+        </li>
+        <li class="experience__entry">
+          <div class="experience__meta">
+            <span>01/2023 — 03/2023</span>
+            <a href="https://media108.ru/">Media 108</a>
+          </div>
+          <div>
+            <h3 class="experience__role">Офис-менеджер</h3>
+            <p class="experience__text">Начала карьеру в Media 108 с позиции офис-менеджера. <br class="experience__desktop-break">Обеспечивала ежедневную работу офиса и помогала коллегам решать организационные вопросы, сразу подключалась в помощь HR-отделу.</p>
+          </div>
+        </li>
+        <li class="experience__entry">
+          <div class="experience__meta">
+            <span>08/2021 — 01/2025</span>
+            <a href="https://www.behance.net/asyatrgv">Самозанятость</a>
+          </div>
+          <div>
+            <h3 class="experience__role">Коммерческий иллюстратор</h3>
+            <p class="experience__text">Создавала коммерческие иллюстрации и персонажей для рекламы и соцсетей для малого бизнеса, готовила макеты к печати. <br class="experience__desktop-break">Этот опыт научил меня работать с визуальным языком бренда <br class="experience__desktop-break">и передавать его характер через иллюстрацию.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="experience__section" id="education" aria-labelledby="education-title">
+      <h2 class="experience__title" id="education-title">образование</h2>
+      <ul class="experience__list experience__list--education" role="list">
+        <li class="experience__entry">
+          <div class="experience__meta"><span>2016 — 2020</span></div>
+          <div>
+            <h3 class="experience__role">РАНХиГС</h3>
+            <p class="experience__text">Социология — бакалавриат с отличием</p>
+          </div>
+        </li>
+        <li class="experience__entry">
+          <div class="experience__meta"><span>2020 — 2022</span></div>
+          <div>
+            <h3 class="experience__role">Московский Политех</h3>
+            <p class="experience__text">Реклама и связи с общественностью — магистратура с отличием</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+      </div>
+    <section class="as-skills" aria-labelledby="as-skills-title">
+      <div class="as-skills__inner">
+        <h2 class="as-skills__title" id="as-skills-title">навыки</h2>
+        <ul class="as-skills__list" role="list">
+          <li class="as-skills__tag">Разработка концепций</li>
+          <li class="as-skills__tag">Ведение проектов</li>
+          <li class="as-skills__tag">Механики вовлечения</li>
+          <li class="as-skills__tag">Интервью и опросы</li>
+          <li class="as-skills__tag">Координация команды</li>
+          <li class="as-skills__tag">Запуск цифровых спецпроектов</li>
+          <li class="as-skills__tag">Подготовка ТЗ для исполнителей</li>
+          <li class="as-skills__tag">Ведение сообществ</li>
+          <li class="as-skills__tag">Создание контента</li>
+          <li class="as-skills__tag">Разработка корпоративного мерча</li>
+          <li class="as-skills__tag">Работа с подрядчиками</li>
+        </ul>
+        <div class="as-skills__group">
+          <h3 class="as-skills__subtitle" id="as-tools-title">инструменты</h3>
+          <ul class="as-skills__list" role="list" aria-labelledby="as-tools-title">
+            <li class="as-skills__tag">Figma</li>
+            <li class="as-skills__tag">Adobe Illustrator</li>
+            <li class="as-skills__tag">Adobe Photoshop</li>
+            <li class="as-skills__tag">Procreate</li>
+            <li class="as-skills__tag">ChatGPT</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">проекты</h2>
+<div class="grid">
+  <button class="card" type="button" data-project="book" aria-haspopup="dialog"><span class="cover book" aria-hidden="true"></span><span class="card-title">Книга сказок</span><span class="card-copy">Проект, в котором дети сотрудников стали иллюстраторами</span></button>
+  <button class="card" type="button" data-project="stars" aria-haspopup="dialog"><span class="cover cover--photo" aria-hidden="true"><img src="assets/05.webp" width="2047" height="1117" alt="" decoding="async"></span><span class="card-title">Звёзды М108</span><span class="card-copy">Интерактивная карта признания коллег</span></button>
+  <button class="card" type="button" data-project="trip" aria-haspopup="dialog"><span class="cover cover--photo cover--trip" aria-hidden="true"><img src="assets/06.webp" width="1200" height="1200" alt="" decoding="async"></span><span class="card-title">M108 Trip</span><span class="card-copy">Когда выходные с коллегами в радость</span></button>
+  <button class="card" type="button" data-project="art" aria-haspopup="dialog"><span class="cover cover--photo cover--art" aria-hidden="true"><img src="assets/07.webp" width="960" height="701" alt="" decoding="async"></span><span class="card-title">Арт-клуб</span><span class="card-copy card-copy--wide">пространство для творчества и общения<br class="card-copy__break"> за пределами рабочих задач</span></button>
+  <button class="card" type="button" data-project="flower" aria-haspopup="dialog"><span class="cover cover--photo cover--flower" aria-hidden="true"><img src="assets/08.webp" width="1200" height="600" alt="" decoding="async"></span><span class="card-title">Диджитал-ромашка</span><span class="card-copy">Шуточные предсказания к 14 февраля в корпоративном боте</span></button>
+  <button class="card" type="button" data-project="goose" aria-haspopup="dialog"><span class="cover cover--photo cover--goose" aria-hidden="true"><img src="assets/09.webp" width="1672" height="941" alt="" decoding="async"></span><span class="card-title">Густов</span><span class="card-copy card-copy--wide">Маскот, у которого появился свой голос</span></button>
+</div>
+<section class="other-projects" aria-labelledby="other-projects-title">
+  <h3 id="other-projects-title">а еще</h3>
+  <article>
+    <h4><button class="other-projects__title" type="button" data-project="achievements" aria-haspopup="dialog">Ачивки</button></h4>
+    <p>Превратили рабочие будни в игру</p>
+    <a href="https://adpass.ru/prishel-uvidel-poluchil-kak-rabochie-budni-media-108-prevratilis-v-igru/">Читать статью на ADPASS ↗</a>
+  </article>
+  <article>
+    <h4><button class="other-projects__title" type="button" data-project="sharing" aria-haspopup="dialog">Шеринги</button></h4>
+    <p>Как мы узнали больше про армрестлинг, киберспорт и не только</p>
+    <a href="https://vc.ru/hr/954922-shering-znanii-zachem-my-provodim-vystupleniya-v-formate-ted-talks-i-kak-oni-vliyayut-na-kachestvo-obsheniya-v-komande">Читать статью на vc.ru ↗</a>
+  </article>
+  <article>
+    <h4><button class="other-projects__title" type="button" data-project="art-event" aria-haspopup="dialog">Корпоратив «Искусство»</button></h4>
+    <p>Вечер, когда искусство можно было не только рассматривать, но и создавать</p>
+    <a href="https://www.sostav.ru/blogs/269708/92265">Читать о корпоративе на Sostav ↗</a>
+  </article>
+</section>
+    </section>
+  </main>
+  <footer class="contacts" id="contacts" aria-labelledby="contacts-title">
+    <div class="contacts__inner">
+      <div class="contacts__grid">
+        <div>
+          <h2 class="contacts__title" id="contacts-title">контакты</h2>
+          <div class="contacts__profile">
+            <img class="contacts__portrait" src="assets/10.png" width="876" height="876" alt="Анна Сатарова">
+            <p class="contacts__intro">Хорошие проекты начинаются с разговора, давайте знакомиться.</p>
+          </div>
+        </div>
+        <ul class="contacts__links" role="list">
+          <li><a class="contacts__link" href="https://t.me/asyatrgv"><span class="contacts__label">Telegram</span><span class="contacts__value">@asyatrgv</span><span class="contacts__arrow" aria-hidden="true"></span></a></li>
+          <li><a class="contacts__link" href="mailto:annesatarova@gmail.com"><span class="contacts__label">Почта</span><span class="contacts__value">annesatarova@gmail.com</span><span class="contacts__arrow" aria-hidden="true"></span></a></li>
+          <li><a class="contacts__link" href="tel:+79851421505"><span class="contacts__label">Телефон</span><span class="contacts__value">+7 (985) 142-15-05</span><span class="contacts__arrow" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+<dialog aria-labelledby="case-title">
+ <div class="case-bar"><button class="close" type="button" aria-label="Закрыть проект" autofocus>×</button></div>
+ <article class="case"></article>
+</dialog>
+<template id="achievements">
+  <h2 id="case-title">Ачивки</h2>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>Система корпоративных достижений, которая добавляет элементы игры в рабочие будни. Коллеги получают ачивки за профессиональные успехи и участие в жизни компании.</p>
+    <p>Проект реализован в формате Telegram Web App, где у каждого сотрудника есть личный кабинет с коллекцией достижений и доступ к общему рейтингу. Сейчас в проекте 173 ачивки.</p>
+    <h3>Моя роль</h3>
+    <p>Продумывала функционал, пользовательские сценарии и визуальное оформление веб-приложения. Совместно с разработчиками прорабатывала механику начисления индивидуальных и групповых ачивок. Придумывала названия и описания, ставила задачи дизайнерам на отрисовку. Отвечала за продвижение проекта и вовлечение сотрудников.</p>
+    <a class="case-link" href="https://adpass.ru/prishel-uvidel-poluchil-kak-rabochie-budni-media-108-prevratilis-v-igru/">Читать статью на ADPASS ↗</a>
+  </div>
+</template>
+<template id="sharing">
+  <h2 id="case-title">Шеринги</h2>
+  <div class="case-detail">
+    <p>Серия выступлений, на которых коллеги делились непрофессиональным опытом, рассказывали о своих увлечениях и открывали друг для друга новые темы.</p>
+    <p>Я искала спикеров внутри компании и приглашала внешних экспертов, помогала с подготовкой выступлений и давала обратную связь. Отвечала за организацию встреч и технические вопросы.</p>
+    <a class="case-link" href="https://vc.ru/hr/954922-shering-znanii-zachem-my-provodim-vystupleniya-v-formate-ted-talks-i-kak-oni-vliyayut-na-kachestvo-obsheniya-v-komande">Читать статью на vc.ru ↗</a>
+  </div>
+</template>
+<template id="art-event">
+  <h2 id="case-title">Корпоратив «Искусство»</h2>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>Новогодний корпоратив Media 108 превратился в арт-галерею, где искусство можно было не только рассматривать, но и создавать. Коллеги примеряли образы с известных полотен в ИИ-фотобудках, рисовали вином, кастомизировали подарки и соревновались в арт-квизах и конкурсе костюмов. Даже коктейли в баре были вдохновлены искусством.</p>
+    <h3>Моя роль</h3>
+    <p>Разработала концепцию корпоратива и отвечала за её воплощение: координировала работу команды, подбирала подрядчиков, взаимодействовала с ними на всех этапах и сопровождала договорную работу.</p>
+    <a class="case-link" href="https://www.sostav.ru/blogs/269708/92265">Читать о корпоративе на Sostav ↗</a>
+  </div>
+  <div class="case-gallery">
+    <img src="assets/11.webp" width="1600" height="1067" alt="Рисование вином на корпоративе «Искусство»" loading="lazy" decoding="async">
+  </div>
+</template>
+<template id="book">
+  <h2 id="case-title">Книга сказок</h2>
+  <p class="case-lead">Проект, в котором дети сотрудников стали иллюстраторами</p>
+  <div class="case-visuals">
+    <span class="cover book" role="img" aria-label="Обложка книги «Сказки с М108»"></span>
+    <div class="case-number"><strong>25</strong>экземпляров</div>
+  </div>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>Мы хотели вовлечь в корпоративную жизнь коллег, которым сложно оставаться на мероприятия после работы. К Новому году решили выпустить книгу русских сказок, а иллюстрации предложили нарисовать детям сотрудников. Для семей это стало поводом провести время вместе за рисунками.</p>
+    <p>В книгу вошли <strong>17 рисунков</strong>, а в канун Нового года мы забрали из типографии <strong>25 экземпляров</strong>. Некоторые коллеги попросили дополнительные книги в подарок родным. Получив книгу, родители сразу листали её до страницы с рисунком своего ребёнка.</p>
+    <h3>Моя роль</h3>
+    <p>Вела проект от идеи до тиража: спланировала этапы, собрала рисунки, координировала подготовку макета с отделом дизайна, заказала и забрала тираж из типографии.</p>
+  </div>
+</template>
+<template id="stars">
+  <h2 id="case-title">Звёзды М108</h2>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>Ко Дню космонавтики мы придумали способ поблагодарить коллег за их вклад. В корпоративном боте можно было выбрать звезду для себя или подарить её другому сотруднику. Владелец оставлял послание команде, после чего звезда появлялась на интерактивной карте. На память мы выдавали печатный сертификат.</p>
+    <h3>Моя роль</h3>
+    <p>Придумала проект, реализовала его вместе с дизайнером и разработчиком. За 2 недели мы прошли путь от концепции до запуска и анонса. На карте зажглось 18 звёзд.</p>
+  </div>
+  <div class="case-gallery">
+    <img src="assets/12.webp" width="2048" height="1216" alt="Первый экран проекта «Созвездие Media 108»" decoding="async" loading="lazy">
+    <img src="assets/13.webp" width="2048" height="1133" alt="Интерактивная карта с открытой карточкой звезды Анны Сатаровой" decoding="async" loading="lazy">
+    <img src="assets/14.webp" width="2048" height="1066" alt="Финальный экран проекта «Созвездие Media 108»" decoding="async" loading="lazy">
+  </div>
+</template>
+<template id="art">
+  <h2 id="case-title">Арт-клуб</h2>
+  <p class="case-lead">пространство для творчества и общения за пределами рабочих задач</p>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>Арт-клуб — творческое сообщество сотрудников, где можно отвлечься от рабочих задач, попробовать себя в чём-то новом и найти единомышленников.</p>
+    <p>За два года мы провели <strong>более 30 творческих встреч</strong> — от рисования до создания римской мозаики. У клуба появился свой чат, в котором коллеги делились работами и вдохновением.</p>
+    <p>Со временем творчество вышло за пределы чата: мы организовали офисный вернисаж, провели голосование и выставили работы участников на аукцион за внутреннюю корпоративную валюту.</p>
+    <h3>Моя роль</h3>
+    <p>Развивала сообщество, придумывала форматы встреч, подбирала мастер-классы, искала подрядчиков, контролировала бюджет и занималась организацией мероприятий. Продумывала дополнительные активности, чтобы поддерживать интерес участников к клубу между встречами.</p>
+    <a class="case-link" href="https://www.sostav.ru/blogs/269708/92265">Читать на Sostav ↗</a>
+  </div>
+  <div class="art-gallery" role="group" aria-label="Фотографии Арт-клуба">
+    <div class="art-gallery__track" id="art-photos">
+      <div class="art-gallery__page">
+        <img src="assets/15.webp" width="600" height="600" alt="Синяя картина с золотыми рыбками" loading="lazy" decoding="async">
+        <img src="assets/16.webp" width="600" height="600" alt="Конфеты в кокосовой стружке" loading="lazy" decoding="async">
+        <img src="assets/17.webp" width="600" height="600" alt="Свеча с сухими цветами" loading="lazy" decoding="async">
+      </div>
+      <div class="art-gallery__page">
+        <img src="assets/18.webp" width="600" height="600" alt="Букет в розовых и белых тонах" loading="lazy" decoding="async">
+        <img src="assets/19.webp" width="600" height="600" alt="Букет с подсолнухами" loading="lazy" decoding="async">
+        <img src="assets/20.webp" width="600" height="600" alt="Торт на мастер-классе по декору" loading="lazy" decoding="async">
+      </div>
+      <div class="art-gallery__page">
+        <img src="assets/21.webp" width="600" height="600" alt="Новогодний венок с красной лентой" loading="lazy" decoding="async">
+        <img src="assets/22.webp" width="600" height="600" alt="Светящаяся неоновая композиция" loading="lazy" decoding="async">
+        <img src="assets/23.webp" width="600" height="600" alt="Фактурная картина с изображением Луны" loading="lazy" decoding="async">
+      </div>
+      <div class="art-gallery__page">
+        <img src="assets/24.webp" width="600" height="600" alt="Мозаика с жёлтыми лимонами" loading="lazy" decoding="async">
+        <img src="assets/25.webp" width="600" height="600" alt="Мозаика в виде гуся" loading="lazy" decoding="async">
+        <img src="assets/26.webp" width="600" height="600" alt="Стол, подготовленный к встрече по флористике" loading="lazy" decoding="async">
+      </div>
+      <div class="art-gallery__page">
+        <img src="assets/27.webp" width="600" height="600" alt="Синий гобелен с бусинами на станке" loading="lazy" decoding="async">
+        <img src="assets/28.webp" width="600" height="600" alt="Цветок из зеркальной мозаики" loading="lazy" decoding="async">
+        <img src="assets/29.webp" width="600" height="600" alt="Вышитый красный цветок" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="art-gallery__controls">
+      <button type="button" aria-controls="art-photos" aria-label="Предыдущие фотографии" aria-disabled="true">←</button>
+      <span class="art-gallery__status" aria-live="polite">1 / 5</span>
+      <button type="button" aria-controls="art-photos" aria-label="Следующие фотографии" aria-disabled="false">→</button>
+    </div>
+  </div>
+</template>
+<template id="trip">
+  <h2 id="case-title">M108 Trip</h2>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>M108 Trip — проект, созданный для того, чтобы коллеги из разных команд могли ближе познакомиться за пределами офиса, получить совместный опыт и новые впечатления.</p>
+    <p>Хотелось, чтобы каждая поездка была маленьким приключением, а не просто экскурсией по городу. Например, в Туле мы сами делали пряники, а в Твери отправились на иммерсивную прогулку.</p>
+    <p>За три сезона состоялось <strong>17 поездок, и ни один город не повторился.</strong></p>
+    <h3>Моя роль</h3>
+    <p>Создала проект с нуля и самостоятельно организовывала каждую поездку: выбирала города, составляла маршруты, искала необычные активности, подбирала кафе и гостиницы, контролировала бюджет и создавала контент.</p>
+    <a class="case-link" href="https://vc.ru/travel/1618698-kpi-po-vpechatleniyam-kak-media-108-puteshestvuet-po-rossii">Читать на vc.ru ↗</a>
+  </div>
+</template>
+<template id="flower">
+  <h2 id="case-title">Диджитал-ромашка</h2>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>Любит — не любит? В digital-агентстве есть вопрос поважнее: «Согласуют или не согласуют?»</p>
+    <p>К 14 февраля я запустила в корпоративном боте виртуальную ромашку с шуточными предсказаниями. В игровую механику был встроен секретный вопрос, связанный с внутренней шуткой агентства. Коллега, разгадавший его, получил приз.</p>
+    <p>За один день сотрудники воспользовались ромашкой <strong>92 раза</strong>.</p>
+    <h3>Моя роль</h3>
+    <p>Разработала концепцию, игровую механику и контент проекта. Продумала сценарий взаимодействия с ботом и реализовала проект совместно с разработчиком.</p>
+  </div>
+  <div class="case-gallery">
+    <img src="assets/30.webp" width="1240" height="1269" alt="Меню бота с вариантами вопросов для гадания" loading="lazy" decoding="async">
+    <img src="assets/31.webp" width="1774" height="887" alt="Ответ ромашки «Однозначно» на вопрос «Согласуют или не согласуют?»" loading="lazy" decoding="async">
+  </div>
+</template>
+<template id="goose">
+  <h2 id="case-title">Густов</h2>
+  <p class="case-lead">Маскот, у которого появился свой голос</p>
+  <div class="case-detail">
+    <h3>О проекте</h3>
+    <p>В Media 108 появился маскот — гусь Густов. Имя ему выбрали вместе с коллегами, а со временем у него появились свой голос и свои традиции. От его лица в корпоративном чате выходят новости и шуточные сообщения, а сам Густов появляется в проектах агентства и позирует для анонсов. Многие коллеги до сих пор считают, что он пишет сообщения «сам» :)</p>
+    <p>Коллеги могут брать Густова с собой в путешествия и получать за это награды. Так у него набралось <strong>более 100 поездок</strong> вместе с командой.</p>
+    <h3>Моя роль</h3>
+    <p>Я отвечала за то, чтобы Густов стал частью повседневной жизни агентства. Придумала его легенду и манеру общения, продумала, как он будет появляться в чате и анонсах, и разработала формат, в котором коллеги могли брать его с собой в поездки.</p>
+    <a class="case-link" href="https://vc.ru/hr/844674-kak-gusi-rim-spasli-i-prileteli-v-mir-didzhital">Читать на vc.ru ↗</a>
+  </div>
+  <div class="case-gallery case-gallery--goose">
+    <img src="assets/32.webp" width="1254" height="1254" alt="Густов в костюме Санты на анонсе адвент-календаря" loading="lazy" decoding="async">
+    <img src="assets/33.webp" width="1254" height="1254" alt="Густов на афише «День защиты детей внутри себя»" loading="lazy" decoding="async">
+    <img src="assets/34.webp" width="1000" height="1000" alt="Иллюстрация с Густовым для Random Coffee" loading="lazy" decoding="async">
+    <img src="assets/35.webp" width="921" height="919" alt="Густов перерезает ленточку у кофемашины Gustoff Coffee" loading="lazy" decoding="async">
+    <img src="assets/36.webp" width="1280" height="960" alt="Густов в заснеженных горах рядом с лыжами" loading="lazy" decoding="async">
+    <img src="assets/37.webp" width="960" height="1280" alt="Густов в фирменном галстуке Media 108 на фоне реки" loading="lazy" decoding="async">
+  </div>
+</template>
+<script>
+const dialog = document.querySelector('dialog');
+const caseBody = dialog.querySelector('.case');
+let activeCard;
+document.querySelector('.projects').addEventListener('click', event => {
+ const card = event.target.closest('[data-project]');
+ if (!card) return;
+ activeCard = card;
+ caseBody.replaceChildren(document.getElementById(card.dataset.project).content.cloneNode(true));
+ dialog.showModal();
+ dialog.scrollTop = 0;
+ const gallery = caseBody.querySelector('.art-gallery');
+ if (gallery) setupArtGallery(gallery);
+});
+function setupArtGallery(gallery) {
+ const track = gallery.querySelector('.art-gallery__track');
+ const status = gallery.querySelector('.art-gallery__status');
+ const [previous, next] = gallery.querySelectorAll('button');
+ const last = track.children.length - 1;
+ const current = () => Math.round(track.scrollLeft / track.clientWidth);
+
+ function move(direction) {
+  const page = Math.max(0, Math.min(last, current() + direction));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  track.scrollTo({ left: page * track.clientWidth, behavior: reducedMotion ? 'instant' : 'smooth' });
+ }
+
+ previous.addEventListener('click', () => move(-1));
+ next.addEventListener('click', () => move(1));
+ track.addEventListener('scroll', () => {
+  const page = current();
+  status.textContent = `${page + 1} / ${last + 1}`;
+  previous.setAttribute('aria-disabled', String(page === 0));
+  next.setAttribute('aria-disabled', String(page === last));
+ }, { passive: true });
+}
+
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+ if (event.target !== dialog) return;
+ const bounds = dialog.getBoundingClientRect();
+ if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+});
+dialog.addEventListener('close', () => activeCard?.focus({preventScroll:true}));
+</script>
+<script>
+(() => {
+  const pointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.querySelector('.cursor-trail');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  const glow = document.createElement('canvas');
+  glow.width = glow.height = 144;
+  const brush = glow.getContext('2d');
+  if (!brush) return;
+
+  const gradient = brush.createRadialGradient(72, 72, 0, 72, 72, 72);
+  gradient.addColorStop(0, '#FF8049');
+  gradient.addColorStop(.28, '#FF8049bf');
+  gradient.addColorStop(.58, '#FF9CBD66');
+  gradient.addColorStop(1, '#FF9CBD00');
+  brush.fillStyle = gradient;
+  brush.fillRect(0, 0, 144, 144);
+
+  const lifetime = 370;
+  const spacing = 5;
+  let points = [];
+  let previous = null;
+  let frame = 0;
+  let pixelRatio = 1;
+
+  function clearCanvas() {
+    context.clearRect(0, 0, canvas.width / pixelRatio, canvas.height / pixelRatio);
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previous = null;
+    points = [];
+    clearCanvas();
+  }
+
+  function resize() {
+    reset();
+    pixelRatio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * pixelRatio);
+    canvas.height = Math.round(innerHeight * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  }
+
+  function draw(now) {
+    clearCanvas();
+    points = points.filter(point => now - point.time < lifetime);
+    for (const point of points) {
+      const remaining = Math.min(1, 1 - (now - point.time) / lifetime);
+      const radius = 23 + 13 * remaining;
+      context.globalAlpha = .18 * remaining ** 1.8;
+      context.drawImage(glow, point.x - radius, point.y - radius, radius * 2, radius * 2);
+    }
+    frame = points.length ? requestAnimationFrame(draw) : 0;
+  }
+
+  function record(event) {
+    const next = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+    if (!previous || next.time - previous.time > lifetime) {
+      previous = next;
+      points.push(next);
+      return;
+    }
+
+    const dx = next.x - previous.x;
+    const dy = next.y - previous.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < spacing) return;
+
+    const count = Math.ceil(distance / spacing);
+    for (let step = 1; step <= count; step += 1) {
+      const progress = step / count;
+      points.push({
+        x: previous.x + dx * progress,
+        y: previous.y + dy * progress,
+        time: previous.time + (next.time - previous.time) * progress,
+      });
+    }
+    previous = next;
+  }
+
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !pointer.matches || reducedMotion.matches) return;
+    // Keep intermediate points delivered by the mouse between browser frames.
+    const samples = event.getCoalescedEvents?.();
+    for (const sample of samples?.length ? samples : [event]) record(sample);
+    if (!frame) frame = requestAnimationFrame(draw);
+  }, { passive: true });
+
+  window.addEventListener('pointerout', event => {
+    if (!event.relatedTarget) previous = null;
+  });
+  window.addEventListener('blur', reset);
+  window.addEventListener('resize', resize, { passive: true });
+  pointer.addEventListener('change', reset);
+  reducedMotion.addEventListener('change', reset);
+  resize();
+})();
+</script>
+</body>
+<!-- Open Font Licenses
+Copyright 2025 churkinvlad@gmail.com
+(https://github.com/churkinvlad/Bounded)
+with Reserved Font Name <Bounded>.
+
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2022 Involve Project Authors
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</html>
